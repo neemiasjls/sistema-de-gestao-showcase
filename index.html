@@ -164,14 +164,14 @@ footer{color:var(--suave);font-size:13px;padding:28px 0 40px}
     <li>C# · .NET 8</li><li>ASP.NET Core</li><li>Entity Framework Core</li><li>PostgreSQL</li><li>React 18</li><li>TypeScript</li><li>Tailwind CSS</li><li>Docker</li><li>PWA</li>
   </ul>
   <div class="num">
-    <div><b>43</b><span>telas</span><small>do painel do dia ao fechamento do mês</small></div>
-    <div><b>443</b><span>rotas na API</span><small>cada uma com permissão conferida no servidor</small></div>
-    <div><b>264</b><span>regras de negócio</span><small>registradas; 218 confirmadas com o dono da empresa</small></div>
-    <div><b>77</b><span>conferências automáticas</span><small>rodam contra cópias dos arquivos reais</small></div>
-    <div><b>78</b><span>tabelas</span><small>no banco PostgreSQL</small></div>
+    <div><b>45</b><span>telas</span><small>do painel do dia ao fechamento do mês</small></div>
+    <div><b>530+</b><span>rotas na API</span><small>cada uma com permissão conferida no servidor</small></div>
+    <div><b>359</b><span>regras de negócio</span><small>registradas; 301 confirmadas com o dono da empresa</small></div>
+    <div><b>105</b><span>conferências automáticas</span><small>rodam contra cópias dos arquivos reais</small></div>
+    <div><b>78+</b><span>tabelas</span><small>no banco PostgreSQL</small></div>
     <div><b>34</b><span>áreas de permissão</span><small>cada usuário recebe só o que usa</small></div>
     <div><b>5</b><span>temas</span><small>claro e quatro escuros, contraste mínimo 4,5:1</small></div>
-    <div><b>490+</b><span>commits</span><small>desde junho de 2026, entregas contínuas</small></div>
+    <div><b>720+</b><span>commits</span><small>desde junho de 2026, entregas contínuas</small></div>
   </div>
 </div>
 
@@ -200,7 +200,7 @@ footer{color:var(--suave);font-size:13px;padding:28px 0 40px}
     <article class="mod"><h4>Romaneios por cliente</h4><p>Monta o romaneio de cada venda a partir das notas, com os produtos pelos nomes de sempre e os boletos ligados, em Excel formatado. Produto sem nome conhecido gera pergunta, não chute.</p><p class="dia"><b>No dia a dia:</b> o romaneio sai pronto e igual ao modelo que o cliente conhece.</p></article>
     <article class="mod"><h4>Acerto de viagens e salários</h4><p>Junta as viagens de cada caminhão, diárias, comissão e retornos, e calcula a sobra em cadeia (o saldo de uma viagem passa para a próxima). Salários e holerites dos motoristas ficam na mesma área.</p><p class="dia"><b>No dia a dia:</b> o acerto com o motorista sai conferido.</p></article>
     <article class="mod"><h4>Retornos e contratos de frete</h4><p>Lê os contratos de frete em PDF de um grande embarcador, liga cada um à viagem de volta e classifica o pagamento (frete, reembolso ou a definir), avisando quando algo não fecha.</p><p class="dia"><b>No dia a dia:</b> o que há a receber dos retornos fica visível, sem planilha à mão.</p></article>
-    <article class="mod"><h4>Painel do motorista</h4><p>O motorista entra pelo celular com o próprio usuário e anota as viagens. O sistema é instalável como aplicativo e funciona com o celular em pé ou deitado.</p><p class="dia"><b>No dia a dia:</b> a informação da estrada chega ao escritório sem ligação nem papel.</p></article>
+    <article class="mod"><h4>Painel do motorista</h4><p>O motorista entra pelo celular com o próprio usuário e anota as viagens, com rascunho guardado no aparelho, manhã ou tarde na saída e na chegada e diárias extras. Duas viagens do mesmo motorista não se sobrepõem nem ficam abertas ao mesmo tempo. É instalável como aplicativo e funciona com o celular em pé ou deitado.</p><p class="dia"><b>No dia a dia:</b> a informação da estrada chega ao escritório sem ligação nem papel.</p></article>
     <article class="mod"><h4>Abastecimento</h4><p>Lê a fatura de cada posto, divide o consumo por dono de cada placa e confere fatura, planilha e boleto entre si. A baixa do boleto pago vem do extrato do banco.</p><p class="dia"><b>No dia a dia:</b> a divisão do combustível fecha no centavo.</p></article>
   </div></div>
 
@@ -211,13 +211,13 @@ footer{color:var(--suave);font-size:13px;padding:28px 0 40px}
 
   <div class="grupo"><h3>Financeiro</h3><div class="grade">
     <article class="mod"><h4>Acerto semanal com o parceiro</h4><p>Deixou de ser uma planilha montada no fim da semana: os dados entram ao longo dela, um envio único reconhece cada arquivo e o saldo anterior entra sozinho, em cadeia. A tela tem cara de planilha, pronta para conferir e exportar.</p><p class="dia"><b>No dia a dia:</b> o fechamento da semana vira conferência, não montagem.</p></article>
-    <article class="mod"><h4>Boletos e e-mails</h4><p>Contas a pagar e a receber, montagem de boleto, baixa automática pelo Pix do extrato e e-mail semanal a cada cliente com os boletos e romaneios da semana, com modo de teste antes do envio real.</p><p class="dia"><b>No dia a dia:</b> cobrança no dia certo, para a pessoa certa, com o anexo certo.</p></article>
-    <article class="mod"><h4>Pagamentos, sócios e cheques</h4><p>Pagamentos e recebimentos por cliente, despesas divididas entre os sócios, a conta de cada sócio no banco com previsões e o controle de cheques recebidos. Leitura do cheque por foto com IA em teste.</p><p class="dia"><b>No dia a dia:</b> "quanto cada um deve a cada um" tem resposta na tela.</p></article>
+    <article class="mod"><h4>Boletos e e-mails</h4><p>Contas a pagar e a receber, montagem de boleto, conferência agendada com o banco (Pix a cada 15 minutos no horário comercial) e e-mail semanal a cada cliente com os boletos e romaneios da semana, com modo de teste antes do envio real.</p><p class="dia"><b>No dia a dia:</b> cobrança no dia certo, para a pessoa certa, com o anexo certo.</p></article>
+    <article class="mod"><h4>Pagamentos, sócios e cheques</h4><p>Pagamentos e recebimentos por cliente, despesas divididas entre os sócios, a conta de cada sócio no banco com previsões e o controle de cheques recebidos, com repasse de vários de uma vez. Leitura do cheque por foto com IA em teste.</p><p class="dia"><b>No dia a dia:</b> "quanto cada um deve a cada um" tem resposta na tela.</p></article>
   </div></div>
 
   <div class="grupo"><h3>Fechamento do mês e cadastros</h3><div class="grade">
     <article class="mod"><h4>Seguro das cargas e vale-pedágio</h4><p>Gera a planilha do seguro a partir dos conhecimentos de transporte do mês, com alíquotas por estado editáveis, e o fechamento do vale-pedágio por caminhão.</p><p class="dia"><b>No dia a dia:</b> o fechamento vira gerar, conferir e enviar.</p></article>
-    <article class="mod"><h4>Cadastros</h4><p>Usuários e permissões, placas e donos, clientes e preços, tipos de produto e o arquivo das notas fiscais. Placa, motorista e cliente sempre vêm do cadastro.</p><p class="dia"><b>No dia a dia:</b> o mesmo cliente nunca nasce duas vezes.</p></article>
+    <article class="mod"><h4>Cadastros</h4><p>Usuários e permissões, placas e donos, vínculo entre motorista e caminhão (arrastando), clientes e preços, tipos de produto e o arquivo das notas fiscais. Regras de comissão por cliente configuradas na tela. Placa, motorista e cliente sempre vêm do cadastro.</p><p class="dia"><b>No dia a dia:</b> o mesmo cliente nunca nasce duas vezes.</p></article>
   </div></div>
 </section>
 
@@ -242,7 +242,7 @@ footer{color:var(--suave);font-size:13px;padding:28px 0 40px}
   <div class="lista2">
     <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></div><div><h4>Camadas</h4><p>Core (entidades) → Application (regras e leitores de arquivo) → Infrastructure (acesso ao banco) → API (rotas e permissões).</p></div></div>
     <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><h4>Arquivos</h4><p>Lê XML de nota fiscal, PDF de contratos e faturas, e planilhas Excel; gera Excel no formato de cada parceiro.</p></div></div>
-    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h4>Login</h4><p>Usuário e senha, senha guardada com hash, token com validade. Primeiro acesso com senha provisória e troca obrigatória.</p></div></div>
+    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h4>Login</h4><p>Usuário e senha, senha guardada com hash. A entrada vale 7 dias, com sessão por aparelho registrada no banco e botão para sair de todos os aparelhos. Primeiro acesso com senha provisória e troca obrigatória.</p></div></div>
     <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><div><h4>Celular</h4><p>O site inteiro funciona no celular, em pé e deitado, e pode ser instalado como aplicativo.</p></div></div>
   </div>
 </section>
@@ -251,7 +251,7 @@ footer{color:var(--suave);font-size:13px;padding:28px 0 40px}
   <p class="eyebrow">Qualidade e segurança</p>
   <h2>O que é feito antes de algo ir para o ar</h2>
   <div class="lista2">
-    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>Teste com o arquivo de verdade</h4><p>77 conferências rodam os leitores e cálculos contra cópias dos arquivos reais e comparam com o resultado que a empresa já tinha. Essas cópias nunca vão para o repositório.</p></div></div>
+    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h4>Teste com o arquivo de verdade</h4><p>105 conferências rodam os leitores e cálculos contra cópias dos arquivos reais e comparam com o resultado que a empresa já tinha. Essas cópias nunca vão para o repositório.</p></div></div>
     <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M8 7h8M8 11h6"/></svg></div><div><h4>Regras escritas antes do código</h4><p>Cada regra é registrada com quem confirmou e quando. Regra só deduzida do código fica marcada como tal até ser confirmada.</p></div></div>
     <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4>Revisão antes de publicar</h4><p>Mudança que toca login, permissões, banco ou dados pessoais passa por revisão de segurança e varredura de segredos. Auditoria de segurança periódica, com plano de correção acompanhado.</p></div></div>
     <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1M17 11l2 2 4-4"/></svg></div><div><h4>Permissão no servidor</h4><p>Todas as rotas conferem a área do usuário; o perfil de administrador é conferido no banco, nunca só pelo token. Segredos ficam só nas variáveis do ambiente.</p></div></div>
@@ -274,7 +274,7 @@ footer{color:var(--suave);font-size:13px;padding:28px 0 40px}
       <div><dt>Resultado</dt><dd class="r">A divisão fecha no centavo, e boleto pago não fica como pendente.</dd></div></dl></article>
     <article class="des"><span class="n">03</span><h4>Testar regras sem inventar dados</h4><dl>
       <div><dt>Problema</dt><dd>As regras vinham de planilhas antigas cheias de exceções; teste com dado inventado passava e o resultado real saía errado.</dd></div>
-      <div><dt>Solução</dt><dd>Um conferidor com 77 modos roda o código contra cópias dos arquivos reais e compara com o gabarito (a planilha que a empresa já usava). Divergência esperada fica registrada; qualquer outra para a entrega.</dd></div>
+      <div><dt>Solução</dt><dd>Um conferidor com mais de 100 modos roda o código contra cópias dos arquivos reais e compara com o gabarito (a planilha que a empresa já usava). Divergência esperada fica registrada; qualquer outra para a entrega.</dd></div>
       <div><dt>Resultado</dt><dd class="r">Só vai para o ar o que continua dando o mesmo resultado nos arquivos reais — e as diferenças achadas corrigiram também as planilhas antigas.</dd></div></dl></article>
   </div>
 </section>

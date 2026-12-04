@@ -22,14 +22,14 @@ A empresa é uma transportadora que também mantém uma pequena revenda. Antes, 
 
 | | |
 |---|---|
-| **43** telas | do painel do dia ao fechamento do mês |
-| **443** rotas na API | cada uma com permissão conferida no servidor |
-| **78** tabelas no banco | PostgreSQL |
-| **264** regras de negócio registradas | 218 delas confirmadas com o dono da empresa |
-| **77** conferências automáticas | o sistema roda contra cópias dos arquivos reais e compara com o resultado esperado |
+| **45** telas | do painel do dia ao fechamento do mês |
+| **530+** rotas na API | cada uma com permissão conferida no servidor |
+| **78+** tabelas no banco | PostgreSQL |
+| **359** regras de negócio registradas | 301 delas confirmadas com o dono da empresa |
+| **105** conferências automáticas | o sistema roda contra cópias dos arquivos reais e compara com o resultado esperado |
 | **34** áreas de permissão | cada usuário recebe só as áreas que usa |
 | **5** temas | claro e quatro escuros, todos com contraste mínimo de 4,5:1 |
-| **490+** commits | desde junho de 2026, com entregas contínuas |
+| **720+** commits | desde junho de 2026, com entregas contínuas |
 
 ---
 
@@ -116,7 +116,7 @@ Lê os contratos de frete em PDF de um grande embarcador, liga cada contrato à 
 **No dia a dia:** o que a transportadora tem a receber dos retornos fica visível, sem depender de uma planilha mantida à mão.
 
 ### Painel do motorista (celular)
-O motorista entra pelo celular com o próprio usuário e anota as viagens. O sistema é instalável como aplicativo (PWA) e funciona em pé e deitado.
+O motorista entra pelo celular com o próprio usuário e anota as viagens, com rascunho guardado no aparelho, manhã ou tarde na saída e na chegada e diárias extras (oficina, por exemplo). O sistema não deixa duas viagens do mesmo motorista se sobreporem nem ficarem abertas ao mesmo tempo, e a carga é ligada sozinha pelo controle de carregamento da placa e da data. É instalável como aplicativo (PWA) e funciona em pé e deitado.
 **No dia a dia:** a informação da estrada chega ao escritório sem ligação nem papel.
 
 ### Abastecimento
@@ -136,11 +136,11 @@ O acerto deixou de ser uma planilha montada no fim da semana e virou dados lanç
 **No dia a dia:** o fechamento da semana com o parceiro vira uma conferência, não uma montagem.
 
 ### Boletos e e-mails aos clientes
-Contas a pagar e a receber, montagem de boleto, baixa automática pelo Pix do extrato e envio semanal de e-mail a cada cliente com os boletos e romaneios da semana (com modo de teste antes de enviar de verdade).
+Contas a pagar e a receber, montagem de boleto, conferência agendada com o banco (boletos e postos nos dias úteis; Pix a cada 15 minutos no horário comercial) e envio semanal de e-mail a cada cliente com os boletos e romaneios da semana (com modo de teste antes de enviar de verdade).
 **No dia a dia:** cobrança enviada no dia certo, para a pessoa certa, com o anexo certo.
 
 ### Financeiro
-Pagamentos e recebimentos por cliente, despesas divididas entre os sócios, controle da conta de cada sócio no banco (com previsões e crédito do mês anterior) e cheques recebidos — de onde vieram e para quem saíram. A leitura do cheque por foto com IA está em teste.
+Pagamentos e recebimentos por cliente, despesas divididas entre os sócios, controle da conta de cada sócio no banco (com previsões e crédito do mês anterior) e cheques recebidos — de onde vieram e para quem saíram, com repasse de vários cheques de uma vez (tudo ou nada, sem dois repasses do mesmo cheque). A leitura do cheque por foto com IA está em teste.
 **No dia a dia:** a pergunta "quanto cada um deve a cada um" tem resposta na tela.
 
 ### Fechamento do mês
@@ -148,7 +148,7 @@ Gera a planilha do seguro das cargas a partir dos conhecimentos de transporte do
 **No dia a dia:** o fechamento que tomava uma tarde inteira vira gerar, conferir e enviar.
 
 ### Cadastros
-Usuários e permissões, placas e donos, clientes e preços, tipos de produto e o arquivo das notas fiscais. Campos de placa, motorista e cliente sempre escolhem do cadastro, para não nascer o mesmo cliente duas vezes.
+Usuários e permissões, placas e donos, vínculo entre motorista e caminhão (arrastando de um lado para o outro), clientes e preços, tipos de produto e o arquivo das notas fiscais. As regras de comissão de cada cliente são configuradas na tela, sem mexer no código. Campos de placa, motorista e cliente sempre escolhem do cadastro, para não nascer o mesmo cliente duas vezes.
 
 ---
 
@@ -188,7 +188,7 @@ flowchart LR
 
 - **Camadas:** Core (entidades) → Application (regras e leitores de arquivo) → Infrastructure (acesso ao banco) → API (rotas e permissões).
 - **Arquivos:** leitura de XML de nota fiscal, PDF (contratos e faturas) e planilhas Excel; geração de Excel no formato de cada parceiro.
-- **Login:** usuário e senha, senha guardada com hash, token com validade; primeiro acesso com senha provisória e troca obrigatória.
+- **Login:** usuário e senha, senha guardada com hash; a entrada vale 7 dias, com sessão por aparelho registrada no banco (só o hash), botão para sair de todos os aparelhos e encerramento das outras sessões ao trocar a senha; primeiro acesso com senha provisória e troca obrigatória.
 - **Deploy:** cada envio ao ramo principal publica o site e a API sozinhos; depois de publicar, o funcionamento no ar é conferido (versão nova, banco com todas as tabelas).
 - **Celular:** o site inteiro funciona no celular e pode ser instalado como aplicativo.
 
@@ -196,7 +196,7 @@ flowchart LR
 
 ## Qualidade e segurança
 
-- **Teste com o arquivo de verdade.** Em vez de dados inventados, 77 conferências rodam os leitores e cálculos contra cópias dos arquivos reais (notas, faturas, planilhas, PDFs) e comparam com o resultado que a empresa já tinha. Se uma conta muda, a conferência aponta a linha. Essas cópias nunca vão para o repositório.
+- **Teste com o arquivo de verdade.** Em vez de dados inventados, 105 conferências rodam os leitores e cálculos contra cópias dos arquivos reais (notas, faturas, planilhas, PDFs) e comparam com o resultado que a empresa já tinha. Se uma conta muda, a conferência aponta a linha. Essas cópias nunca vão para o repositório.
 - **Regras escritas antes do código.** Cada regra de negócio é registrada com quem confirmou e quando; regra só "deduzida do código" fica marcada como tal até ser confirmada.
 - **Revisão antes de publicar.** Mudanças que tocam login, permissões, banco ou dados pessoais passam por revisão de segurança e varredura de segredos antes de subir.
 - **Auditoria de segurança periódica**, com plano de correção acompanhado.
@@ -221,7 +221,7 @@ flowchart LR
 
 ### 3. Como testar regras de negócio sem inventar dados
 **Problema:** as regras vinham de planilhas antigas cheias de exceções; teste com dado inventado passava e o resultado real saía errado.
-**Solução:** montei um conferidor com 77 modos que roda o código contra cópias dos arquivos reais e compara com o gabarito (a planilha que a empresa já usava). Divergência esperada é registrada; qualquer outra para a entrega.
+**Solução:** montei um conferidor com mais de 100 modos que roda o código contra cópias dos arquivos reais e compara com o gabarito (a planilha que a empresa já usava). Divergência esperada é registrada; qualquer outra para a entrega.
 **Resultado:** mudança só vai para o ar quando os arquivos reais continuam dando o mesmo resultado — e as diferenças achadas viraram correções nas planilhas antigas, não só no sistema.
 
 ---
