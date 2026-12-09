@@ -6,7 +6,7 @@ A empresa é uma transportadora que também mantém uma pequena revenda. Antes, 
 
 > Este repositório é só a **apresentação** do projeto. O código é privado (veja o fim da página).
 
-![C#](https://img.shields.io/badge/C%23-.NET_8-512BD4?logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-.NET_10-512BD4?logo=dotnet&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-API_REST-512BD4)
 ![Entity Framework](https://img.shields.io/badge/Entity_Framework_Core-ORM-512BD4)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-banco-4169E1?logo=postgresql&logoColor=white)
@@ -22,14 +22,14 @@ A empresa é uma transportadora que também mantém uma pequena revenda. Antes, 
 
 | | |
 |---|---|
-| **45** telas | do painel do dia ao fechamento do mês |
-| **530+** rotas na API | cada uma com permissão conferida no servidor |
+| **47** telas | do painel do dia ao fechamento do mês |
+| **570+** rotas na API | cada uma com permissão conferida no servidor |
 | **78+** tabelas no banco | PostgreSQL |
-| **359** regras de negócio registradas | 301 delas confirmadas com o dono da empresa |
-| **105** conferências automáticas | o sistema roda contra cópias dos arquivos reais e compara com o resultado esperado |
+| **360+** regras de negócio registradas | 300+ delas confirmadas com o dono da empresa |
+| **105+** conferências automáticas | o sistema roda contra cópias dos arquivos reais e compara com o resultado esperado |
 | **34** áreas de permissão | cada usuário recebe só as áreas que usa |
 | **5** temas | claro e quatro escuros, todos com contraste mínimo de 4,5:1 |
-| **720+** commits | desde junho de 2026, com entregas contínuas |
+| **810+** commits | desde junho de 2026, com entregas contínuas |
 
 ---
 
@@ -147,6 +147,10 @@ Pagamentos e recebimentos por cliente, despesas divididas entre os sócios, cont
 Gera a planilha do seguro das cargas a partir dos conhecimentos de transporte do mês (alíquotas por estado editáveis, valores do mês ajustáveis numa planilha já guardada) e o fechamento do vale-pedágio por caminhão.
 **No dia a dia:** o fechamento que tomava uma tarde inteira vira gerar, conferir e enviar.
 
+### Documentos fiscais (em desenvolvimento)
+Emissor próprio do conhecimento de transporte (CT-e), do manifesto (MDF-e) e do CIOT, com DACTE e DAMDFE em PDF. Já autorizados no ambiente de homologação da SEFAZ e da ANTT, com uma trava em três barreiras que impede emitir em produção por engano; uma semana de cargas foi montada e comparada documento a documento com o sistema atual. Também consulta as NF-e da empresa na SEFAZ e guarda o XML e o DANFE de cada uma.
+**Objetivo:** tirar a emissão de um sistema terceirizado e deixar tudo no mesmo lugar.
+
 ### Cadastros
 Usuários e permissões, placas e donos, vínculo entre motorista e caminhão (arrastando de um lado para o outro), clientes e preços, tipos de produto e o arquivo das notas fiscais. As regras de comissão de cada cliente são configuradas na tela, sem mexer no código. Campos de placa, motorista e cliente sempre escolhem do cadastro, para não nascer o mesmo cliente duas vezes.
 
@@ -196,10 +200,12 @@ flowchart LR
 
 ## Qualidade e segurança
 
-- **Teste com o arquivo de verdade.** Em vez de dados inventados, 105 conferências rodam os leitores e cálculos contra cópias dos arquivos reais (notas, faturas, planilhas, PDFs) e comparam com o resultado que a empresa já tinha. Se uma conta muda, a conferência aponta a linha. Essas cópias nunca vão para o repositório.
+- **Teste com o arquivo de verdade.** Em vez de dados inventados, mais de 105 conferências rodam os leitores e cálculos contra cópias dos arquivos reais (notas, faturas, planilhas, PDFs) e comparam com o resultado que a empresa já tinha. Se uma conta muda, a conferência aponta a linha. Essas cópias nunca vão para o repositório.
 - **Regras escritas antes do código.** Cada regra de negócio é registrada com quem confirmou e quando; regra só "deduzida do código" fica marcada como tal até ser confirmada.
 - **Revisão antes de publicar.** Mudanças que tocam login, permissões, banco ou dados pessoais passam por revisão de segurança e varredura de segredos antes de subir.
 - **Auditoria de segurança periódica**, com plano de correção acompanhado.
+- **Esteira de segurança no GitHub:** varredura de segredos (gitleaks), dependências com falha conhecida (osv-scanner, npm audit e NuGet) e análise estática com Semgrep e regras próprias.
+- **Matriz de rotas por perfil:** testes automáticos conferem que cada perfil só alcança as próprias rotas e que nada abre sem login. XML com DTD é recusado e planilha exportada não executa fórmula.
 - **Permissão no servidor** em todas as rotas; o perfil de administrador é conferido no banco, nunca só pelo token.
 - **Segredos fora do código:** configuração de produção só nas variáveis do ambiente.
 - **Acessibilidade:** contraste mínimo de 4,5:1 em todos os temas, arrastar-e-soltar de arquivos com alternativa pelo teclado, sem abreviações na tela.
