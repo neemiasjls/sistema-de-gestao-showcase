@@ -204,7 +204,6 @@ flowchart LR
 - **Regras escritas antes do código.** Cada regra de negócio é registrada com quem confirmou e quando; regra só "deduzida do código" fica marcada como tal até ser confirmada.
 - **Revisão antes de publicar.** Mudanças que tocam login, permissões, banco ou dados pessoais passam por revisão de segurança e varredura de segredos antes de subir.
 - **Auditoria de segurança periódica**, com plano de correção acompanhado.
-- **Esteira de segurança no GitHub:** varredura de segredos (gitleaks), dependências com falha conhecida (osv-scanner, npm audit e NuGet) e análise estática com Semgrep e regras próprias.
 - **Matriz de rotas por perfil:** testes automáticos conferem que cada perfil só alcança as próprias rotas e que nada abre sem login. XML com DTD é recusado e planilha exportada não executa fórmula.
 - **Permissão no servidor** em todas as rotas; o perfil de administrador é conferido no banco, nunca só pelo token.
 - **Segredos fora do código:** configuração de produção só nas variáveis do ambiente.
