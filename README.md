@@ -2,7 +2,7 @@
 
 **Um sistema feito sob medida que trocou dezenas de planilhas por um só lugar: da nota fiscal ao acerto do mês, em uso diário por uma transportadora de médio porte.**
 
-A empresa é uma transportadora que também mantém uma pequena revenda. Antes, cada parte da rotina vivia numa planilha diferente: frete das notas, romaneio de cada cliente, acerto semanal com o parceiro, combustível dos caminhões, boletos, seguro das cargas, estoque de embalagens. O sistema junta tudo, lê os arquivos que já chegam no dia a dia (notas fiscais, faturas, extratos, contratos em PDF), faz as contas e devolve as planilhas e relatórios no formato que cada parceiro já espera.
+A empresa é uma transportadora que também mantém uma pequena revenda. Antes, cada parte da rotina vivia numa planilha diferente: frete das notas, romaneio de cada cliente, acerto semanal com o parceiro, combustível dos caminhões, boletos, seguro das cargas, estoque de embalagens. O sistema junta tudo, lê os arquivos que já chegam no dia a dia (notas fiscais, faturas, extratos, contratos em PDF), faz as contas e mostra o resultado na tela, com os relatórios prontos para cada parceiro.
 
 > Este repositório é só a **apresentação** do projeto. O código é privado (veja o fim da página).
 
@@ -64,11 +64,10 @@ flowchart LR
         BOL["Boletos e e-mails\naos clientes"]
         PR["Pagamentos e\nrecebimentos"]
         CHQ["Cheques"]
-        SOC["Contas dos sócios"]
     end
 
     subgraph MES["Fechamento do mês"]
-        SEG["Planilha do seguro\ndas cargas"]
+        SEG["Seguro das cargas"]
         PED["Vale-pedágio"]
     end
 
@@ -87,7 +86,6 @@ flowchart LR
     GRA --> PR
     BOL --> PR
     CHQ --> PR
-    PR --> SOC
     VIA --> PED
 ```
 
@@ -97,14 +95,14 @@ flowchart LR
 
 ### Início — o painel do dia
 Abre mostrando o que precisa ser feito hoje, conforme a rotina da semana e do mês (o que vence, o que falta conferir, o que ainda não chegou). Uma busca única encontra nota, cliente, placa ou boleto de qualquer tela.
-**No dia a dia:** ninguém precisa lembrar de cabeça qual planilha atualizar em cada dia.
+**No dia a dia:** ninguém precisa lembrar de cabeça o que atualizar em cada dia.
 
 ### Viagens e frete
 Lê o XML das notas fiscais, agrupa por carga e calcula o frete de cada cliente, na mesma ordem que o sistema de emissão de conhecimento de transporte usa. Gera os relatórios de frete no formato que cada cliente pede.
 **No dia a dia:** o frete deixa de ser digitado nota por nota; o que sai do sistema bate com o que é emitido.
 
 ### Romaneios por cliente
-Monta o romaneio de cada venda a partir das notas (produtos com os nomes de sempre, quantidades, boletos ligados), em Excel formatado, e guarda o histórico por cliente. Produto que veio sem nome conhecido gera pergunta, não chute.
+Monta o romaneio de cada venda a partir das notas (produtos com os nomes de sempre, quantidades, boletos ligados), pronto para enviar, e guarda o histórico por cliente. Produto que veio sem nome conhecido gera pergunta, não chute.
 **No dia a dia:** o romaneio que levava minutos por cliente sai pronto e igual ao modelo que o cliente conhece.
 
 ### Acerto de viagens e salários dos motoristas
@@ -120,8 +118,8 @@ O motorista entra pelo celular com o próprio usuário e anota as viagens, com r
 **No dia a dia:** a informação da estrada chega ao escritório sem ligação nem papel.
 
 ### Abastecimento
-Lê a fatura de cada posto, divide o consumo por dono de cada placa, gera a planilha de divisão e confere fatura × planilha × boleto entre si. A baixa do boleto pago vem do extrato do banco.
-**No dia a dia:** a divisão do combustível entre os donos dos caminhões fecha no centavo, e boleto pago não fica esquecido como pendente.
+Lê a fatura de cada posto, confere com o boleto e dá baixa pelo extrato do banco.
+**No dia a dia:** o combustível fecha no centavo, e boleto pago não fica esquecido como pendente.
 
 ### Revenda
 Controle por embalagem (caixa e unidade), com entradas, saídas, quebras, despesas, comissões e salários da revenda. A conferência de cada período tem de dar zero; se não der, o sistema mostra onde está a diferença.
@@ -132,7 +130,7 @@ Embalagens por pacote e unidade (com o frete da compra), bobinas de filme pesada
 **No dia a dia:** o material de embalagem não acaba de surpresa, e o parceiro consulta sozinho o que é dele.
 
 ### Acerto semanal com o parceiro
-O acerto deixou de ser uma planilha montada no fim da semana e virou dados lançados ao longo dela. Um envio único reconhece cada arquivo, o saldo anterior entra sozinho (em cadeia) e a tela mostra o acerto com cara de planilha, pronto para conferir e exportar.
+O acerto deixou de ser uma planilha montada no fim da semana e virou dados lançados ao longo dela. Um envio único reconhece cada arquivo, o saldo anterior entra sozinho (em cadeia) e a tela mostra o acerto inteiro, pronto para conferir.
 **No dia a dia:** o fechamento da semana com o parceiro vira uma conferência, não uma montagem.
 
 ### Boletos e e-mails aos clientes
@@ -140,11 +138,11 @@ Contas a pagar e a receber, montagem de boleto, conferência agendada com o banc
 **No dia a dia:** cobrança enviada no dia certo, para a pessoa certa, com o anexo certo.
 
 ### Financeiro
-Pagamentos e recebimentos por cliente, despesas divididas entre os sócios, controle da conta de cada sócio no banco (com previsões e crédito do mês anterior) e cheques recebidos — de onde vieram e para quem saíram, com repasse de vários cheques de uma vez (tudo ou nada, sem dois repasses do mesmo cheque). A leitura do cheque por foto com IA está em teste.
-**No dia a dia:** a pergunta "quanto cada um deve a cada um" tem resposta na tela.
+Pagamentos e recebimentos por cliente, despesas da empresa, previsões da conta no banco e cheques recebidos — de onde vieram e para quem saíram, com repasse de vários cheques de uma vez (tudo ou nada, sem dois repasses do mesmo cheque). A leitura do cheque por foto com IA está em teste.
+**No dia a dia:** quem pagou e quem ainda deve aparece na tela.
 
 ### Fechamento do mês
-Gera a planilha do seguro das cargas a partir dos conhecimentos de transporte do mês (alíquotas por estado editáveis, valores do mês ajustáveis numa planilha já guardada) e o fechamento do vale-pedágio por caminhão.
+Calcula o seguro das cargas a partir dos conhecimentos de transporte do mês (alíquotas por estado editáveis, valores do mês ajustáveis depois de guardado) e o fechamento do vale-pedágio por caminhão.
 **No dia a dia:** o fechamento que tomava uma tarde inteira vira gerar, conferir e enviar.
 
 ### Documentos fiscais (em desenvolvimento)
@@ -152,7 +150,7 @@ Emissor próprio do conhecimento de transporte (CT-e), do manifesto (MDF-e) e do
 **Objetivo:** tirar a emissão de um sistema terceirizado e deixar tudo no mesmo lugar.
 
 ### Cadastros
-Usuários e permissões, placas e donos, vínculo entre motorista e caminhão (arrastando de um lado para o outro), clientes e preços, tipos de produto e o arquivo das notas fiscais. As regras de comissão de cada cliente são configuradas na tela, sem mexer no código. Campos de placa, motorista e cliente sempre escolhem do cadastro, para não nascer o mesmo cliente duas vezes.
+Usuários e permissões, placas, vínculo entre motorista e caminhão (arrastando de um lado para o outro), clientes e preços, tipos de produto e o arquivo das notas fiscais. As regras de comissão de cada cliente são configuradas na tela, sem mexer no código. Campos de placa, motorista e cliente sempre escolhem do cadastro, para não nascer o mesmo cliente duas vezes.
 
 ---
 
@@ -160,8 +158,8 @@ Usuários e permissões, placas e donos, vínculo entre motorista e caminhão (a
 
 | Perfil | Quem é | O que enxerga |
 |---|---|---|
-| **Administrador** | o dono do sistema | tudo, inclusive usuários, permissões e as contas dos sócios |
-| **Escritório** | sócios e equipe | só as áreas marcadas para ele, entre as 34 áreas do sistema |
+| **Administrador** | o dono do sistema | tudo, inclusive usuários, permissões e financeiro |
+| **Escritório** | equipe do escritório | só as áreas marcadas para ele, entre as 34 áreas do sistema |
 | **Motorista** | motoristas da frota | só o próprio painel de viagens, pelo celular |
 | **Parceiro externo** | quem fornece/guarda bobinas | só o portal das bobinas |
 
@@ -191,7 +189,7 @@ flowchart LR
 ```
 
 - **Camadas:** Core (entidades) → Application (regras e leitores de arquivo) → Infrastructure (acesso ao banco) → API (rotas e permissões).
-- **Arquivos:** leitura de XML de nota fiscal, PDF (contratos e faturas) e planilhas Excel; geração de Excel no formato de cada parceiro.
+- **Arquivos:** leitura de XML de nota fiscal, PDF (contratos e faturas) e planilhas Excel; exportação para Excel quando alguém de fora precisa do arquivo.
 - **Login:** usuário e senha, senha guardada com hash; a entrada vale 7 dias, com sessão por aparelho registrada no banco (só o hash), botão para sair de todos os aparelhos e encerramento das outras sessões ao trocar a senha; primeiro acesso com senha provisória e troca obrigatória.
 - **Deploy:** cada envio ao ramo principal publica o site e a API sozinhos; depois de publicar, o funcionamento no ar é conferido (versão nova, banco com todas as tabelas).
 - **Celular:** o site inteiro funciona no celular e pode ser instalado como aplicativo.
@@ -208,7 +206,7 @@ flowchart LR
 - **Permissão no servidor** em todas as rotas; o perfil de administrador é conferido no banco, nunca só pelo token.
 - **Segredos fora do código:** configuração de produção só nas variáveis do ambiente.
 - **Acessibilidade:** contraste mínimo de 4,5:1 em todos os temas, arrastar-e-soltar de arquivos com alternativa pelo teclado, sem abreviações na tela.
-- **Nada some em silêncio:** dado que não veio do arquivo aparece como aviso na tela, nunca como campo vazio; importar uma planilha de novo mescla, não duplica.
+- **Nada some em silêncio:** dado que não veio do arquivo aparece como aviso na tela, nunca como campo vazio; importar um arquivo de novo mescla, não duplica.
 
 ---
 
@@ -220,9 +218,9 @@ flowchart LR
 **Resultado:** o fechamento da semana virou conferência; o histórico fica guardado e o saldo nunca mais é digitado.
 
 ### 2. Três documentos que precisam contar a mesma história
-**Problema:** no combustível, a fatura do posto, a planilha de divisão entre os donos dos caminhões e o boleto vinham de fontes diferentes, e uma diferença pequena só aparecia no fim do mês.
-**Solução:** o sistema lê a fatura, divide por dono de cada placa a partir do cadastro (placa desconhecida gera pergunta, não chute), gera a planilha e confere fatura × planilha × boleto entre si. A baixa do pagamento vem do extrato do banco.
-**Resultado:** a divisão fecha no centavo, e boleto pago não fica como pendente.
+**Problema:** no combustível, a fatura do posto, o boleto e o extrato do banco vinham de fontes diferentes e eram conferidos numa planilha, à mão; uma diferença pequena só aparecia no fim do mês.
+**Solução:** o sistema lê a fatura, reconhece cada placa pelo cadastro (placa desconhecida gera pergunta, não chute), confere com o boleto e dá baixa pelo extrato do banco.
+**Resultado:** a conta fecha no centavo, e boleto pago não fica como pendente.
 
 ### 3. Como testar regras de negócio sem inventar dados
 **Problema:** as regras vinham de planilhas antigas cheias de exceções; teste com dado inventado passava e o resultado real saía errado.
