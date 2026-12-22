@@ -1,236 +1,196 @@
 # Sistema de Gestão para Transportadora
 
-**Um sistema feito sob medida que trocou dezenas de planilhas por um só lugar: da nota fiscal ao acerto do mês, em uso diário por uma transportadora de médio porte.**
+**A operação inteira de uma transportadora num sistema só.** As notas e as faturas chegam por e-mail e entram sozinhas. O sistema calcula o frete, acerta com motoristas e parceiros, confere com o banco e avisa o que não bate. Feito sob medida e em uso diário por uma transportadora de médio porte.
 
-A empresa é uma transportadora que também mantém uma pequena revenda. Antes, cada parte da rotina vivia numa planilha diferente: frete das notas, romaneio de cada cliente, acerto semanal com o parceiro, combustível dos caminhões, boletos, seguro das cargas, estoque de embalagens. O sistema junta tudo, lê os arquivos que já chegam no dia a dia (notas fiscais, faturas, extratos, contratos em PDF), faz as contas e mostra o resultado na tela, com os relatórios prontos para cada parceiro.
+> Este repositório é só a **apresentação** do projeto. O código é privado. Nas fotos, todos os nomes, placas, valores e documentos são inventados.
 
-> Este repositório é só a **apresentação** do projeto. O código é privado (veja o fim da página).
-
-![C#](https://img.shields.io/badge/C%23-.NET_10-512BD4?logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-API_REST-512BD4)
-![Entity Framework](https://img.shields.io/badge/Entity_Framework_Core-ORM-512BD4)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-banco-4169E1?logo=postgresql&logoColor=white)
-![React](https://img.shields.io/badge/React_18-telas-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-visual-06B6D4?logo=tailwindcss&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-deploy-2496ED?logo=docker&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-instalável_no_celular-5A0FC8)
-
----
-
-## Números
+![Tela de início no computador](imagens/inicio.webp)
 
 | | |
 |---|---|
-| **47** telas | do painel do dia ao fechamento do mês |
-| **570+** rotas na API | cada uma com permissão conferida no servidor |
-| **78+** tabelas no banco | PostgreSQL |
-| **360+** regras de negócio registradas | 300+ delas confirmadas com o dono da empresa |
-| **105+** conferências automáticas | o sistema roda contra cópias dos arquivos reais e compara com o resultado esperado |
-| **34** áreas de permissão | cada usuário recebe só as áreas que usa |
-| **5** temas | claro e quatro escuros, todos com contraste mínimo de 4,5:1 |
-| **810+** commits | desde junho de 2026, com entregas contínuas |
+| **48** telas | do painel do dia ao fechamento do mês |
+| **610** rotas na API | com permissão conferida no servidor |
+| **161** tabelas | PostgreSQL |
+| **555** regras de negócio escritas | 394 marcadas como confirmadas |
+| **741** testes automáticos | mais 107 conferências contra cópias de arquivos reais |
+| **34** áreas de permissão | conferidas no servidor em cada pedido |
+| **948** envios de código | desde junho de 2026 |
 
----
+**Tecnologias:** C# com .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL, React 18, TypeScript, Tailwind CSS e Docker. Instala no celular como aplicativo.
 
-## Mapa do processo (do começo ao fim)
+## O que roda sem ninguém abrir o sistema
 
-```mermaid
-flowchart LR
-    subgraph ENTRADA["Chega no dia a dia"]
-        NF["Notas fiscais (XML)"]
-        PDF["Contratos de frete (PDF)"]
-        FAT["Faturas dos postos"]
-        EXT["Extrato do banco"]
-    end
+| Quando | O que acontece | O que sobra para a pessoa |
+|---|---|---|
+| A cada 15 minutos | Lê a caixa de e-mail: notas viram cargas sugeridas; faturas e boletos dos postos e a fatura do vale-pedágio entram no lugar certo | Só o que ficou pendente |
+| A cada 15 minutos, das 7h às 20h | Procura no extrato os Pix que pagaram boletos, inclusive um Pix que soma vários | Confirmar a baixa |
+| De hora em hora, em dia útil | Consulta no banco cada boleto emitido e marca o que foi recebido | Nada, se tudo foi pago |
+| A cada 5 minutos | Confere se os e-mails enviados foram entregues a cada destinatário | Reenviar para quem deu erro |
+| 3 vezes por dia | Busca a cotação de referência do produto da revenda e guarda o histórico | Olhar antes de negociar |
+| Em cada gravação | Registra quem fez, quando e o que mudou | Consultar quando surgir dúvida |
 
-    subgraph DIA["Dia a dia"]
-        VIA["Viagens e frete"]
-        ROM["Romaneios por cliente"]
-        RET["Retornos dos caminhões"]
-        ACV["Acerto de viagens\ne salários dos motoristas"]
-        ABA["Abastecimento"]
-        MOT["Painel do motorista\n(celular)"]
-    end
+### Um exemplo: a fatura do posto
 
-    subgraph EST["Estoques e revenda"]
-        REV["Revenda"]
-        EMB["Embalagens\ne bobinas"]
-        POR["Portal externo\ndas bobinas"]
-    end
+![Conferência da fatura do posto](imagens/abastecimento.webp)
 
-    subgraph FIN["Financeiro"]
-        GRA["Acerto semanal\ncom o parceiro"]
-        BOL["Boletos e e-mails\naos clientes"]
-        PR["Pagamentos e\nrecebimentos"]
-        CHQ["Cheques"]
-    end
+1. Os cupons chegam por e-mail ao longo da semana e são ligados à viagem pela placa, pelo dia e pela hora (ligação em teste).
+2. A fatura chega no fechamento e o sistema lê cada abastecimento.
+3. Fatura, cupons e boleto são comparados. Valor diferente, placa trocada ou cupom cobrado duas vezes vira "Não confere", com o motivo.
+4. O boleto é dado como pago quando aparece no extrato.
 
-    subgraph MES["Fechamento do mês"]
-        SEG["Seguro das cargas"]
-        PED["Vale-pedágio"]
-    end
+## Emissor próprio de documentos fiscais (só em homologação)
 
-    NF --> VIA --> ROM --> BOL
-    NF --> GRA
-    VIA --> SEG
-    PDF --> RET --> ACV
-    MOT --> ACV
-    VIA --> ACV
-    FAT --> ABA --> BOL
-    EXT --> BOL
-    EXT --> PR
-    ROM --> REV
-    REV --> EMB
-    POR --> EMB
-    GRA --> PR
-    BOL --> PR
-    CHQ --> PR
-    VIA --> PED
-```
+CT-e, CIOT e MDF-e de uma carga num passo só. Já autoriza nos ambientes de teste da SEFAZ e da ANTT. **Ainda não emitiu nenhum documento com valor fiscal.**
 
----
+![Emissor com uma carga aberta](imagens/emissor.webp)
 
-## O que cada parte faz
+| Passo | O que faz | Trava |
+|---|---|---|
+| 1. Escolher a carga | Traz notas, clientes, frete, placa e motorista já calculados | Nota que já tem CT-e não entra em outra carga |
+| 2. Resolver as pendências | Mostra o que falta antes do envio | Manifesto aberto da mesma placa para tudo antes de gastar um número |
+| 3. CT-e, um por um | Reserva o número e guarda o XML assinado antes de sair | Sem resposta da SEFAZ, consulta antes de reenviar |
+| 4. Averbação do seguro | Averba cada CT-e autorizado (simulada nos testes) | Sem o seguro de todos, CIOT e MDF-e não saem |
+| 5. CIOT e MDF-e | Um manifesto por estado de descarga | Uma transmissão de cada vez por carga e por placa |
+| 6. Depois de emitida | PDF, XML, cancelamento e encerramento na tela | Carga emitida não é editada; cancela-se o CT-e antes |
 
-### Início — o painel do dia
-Abre mostrando o que precisa ser feito hoje, conforme a rotina da semana e do mês (o que vence, o que falta conferir, o que ainda não chegou). Uma busca única encontra nota, cliente, placa ou boleto de qualquer tela.
-**No dia a dia:** ninguém precisa lembrar de cabeça o que atualizar em cada dia.
+![Documentos da carga](imagens/emissor-documentos.webp)
 
-### Viagens e frete
-Lê o XML das notas fiscais, agrupa por carga e calcula o frete de cada cliente, na mesma ordem que o sistema de emissão de conhecimento de transporte usa. Gera os relatórios de frete no formato que cada cliente pede.
-**No dia a dia:** o frete deixa de ser digitado nota por nota; o que sai do sistema bate com o que é emitido.
+## Por dentro das telas
 
-### Romaneios por cliente
-Monta o romaneio de cada venda a partir das notas (produtos com os nomes de sempre, quantidades, boletos ligados), pronto para enviar, e guarda o histórico por cliente. Produto que veio sem nome conhecido gera pergunta, não chute.
-**No dia a dia:** o romaneio que levava minutos por cliente sai pronto e igual ao modelo que o cliente conhece.
+### Notas que chegam por e-mail
+Cada nota vira parte de uma carga sugerida, pela placa e pela rota. O que foge do padrão fica separado para conferir.
 
-### Acerto de viagens e salários dos motoristas
-Junta as viagens de cada caminhão, diárias, comissão e retornos, e calcula a sobra de cada viagem em cadeia (o saldo de uma passa para a próxima). Os salários dos motoristas e os holerites ficam na mesma área.
-**No dia a dia:** o acerto com o motorista sai conferido, e a sobra não se perde entre uma planilha e outra.
+![Notas que chegam por e-mail](imagens/notas-email.webp)
 
-### Retornos e contratos de frete
-Lê os contratos de frete em PDF de um grande embarcador, liga cada contrato à viagem de volta (retorno) e classifica o pagamento (frete, reembolso ou a definir), avisando quando algo não fecha.
-**No dia a dia:** o que a transportadora tem a receber dos retornos fica visível, sem depender de uma planilha mantida à mão.
+### Cálculo do frete
+O pedágio é dividido entre os conhecimentos pelo peso e pela distância. A conta fecha no total da carga.
 
-### Painel do motorista (celular)
-O motorista entra pelo celular com o próprio usuário e anota as viagens, com rascunho guardado no aparelho, manhã ou tarde na saída e na chegada e diárias extras (oficina, por exemplo). O sistema não deixa duas viagens do mesmo motorista se sobreporem nem ficarem abertas ao mesmo tempo, e a carga é ligada sozinha pelo controle de carregamento da placa e da data. É instalável como aplicativo (PWA) e funciona em pé e deitado.
-**No dia a dia:** a informação da estrada chega ao escritório sem ligação nem papel.
+![Cálculo do frete](imagens/viagens-frete.webp)
 
-### Abastecimento
-Lê a fatura de cada posto, confere com o boleto e dá baixa pelo extrato do banco.
-**No dia a dia:** o combustível fecha no centavo, e boleto pago não fica esquecido como pendente.
+### CT-e de uma carga
+O sistema monta os CT-e da carga e mostra qual nota ainda falta para transmitir.
 
-### Revenda
-Controle por embalagem (caixa e unidade), com entradas, saídas, quebras, despesas, comissões e salários da revenda. A conferência de cada período tem de dar zero; se não der, o sistema mostra onde está a diferença.
-**No dia a dia:** o estoque da revenda passa a ser conferido, não estimado.
+![CT-e de uma carga](imagens/emissor-ctes.webp)
 
-### Estoques: embalagens e bobinas
-Embalagens por pacote e unidade (com o frete da compra), bobinas de filme pesadas em gramas e itens com controle próprio. Um parceiro externo acessa um **portal só das bobinas**, sem ver o resto do sistema.
-**No dia a dia:** o material de embalagem não acaba de surpresa, e o parceiro consulta sozinho o que é dele.
+### Viagens do mês
+Cada caminhão com frete, despesas, resultado e a sobra que passa para a viagem seguinte.
+
+![Viagens do mês](imagens/viagens-lista.webp)
+
+### Acerto de uma viagem
+O que o motorista enviou pelo celular chega pronto para conferir. Se faltar algo, volta para ele corrigir.
+
+![Acerto de uma viagem](imagens/acerto-viagem.webp)
+
+### Boletos a receber
+Um Pix que pagou dois boletos aparece ligado aos dois, esperando só a confirmação.
+
+![Boletos a receber](imagens/boletos.webp)
 
 ### Acerto semanal com o parceiro
-O acerto deixou de ser uma planilha montada no fim da semana e virou dados lançados ao longo dela. Um envio único reconhece cada arquivo, o saldo anterior entra sozinho (em cadeia) e a tela mostra o acerto inteiro, pronto para conferir.
-**No dia a dia:** o fechamento da semana com o parceiro vira uma conferência, não uma montagem.
+O saldo da semana anterior entra sozinho. Boleto sem valor fica destacado até alguém completar.
 
-### Boletos e e-mails aos clientes
-Contas a pagar e a receber, montagem de boleto, conferência agendada com o banco (boletos e postos nos dias úteis; Pix a cada 15 minutos no horário comercial) e envio semanal de e-mail a cada cliente com os boletos e romaneios da semana (com modo de teste antes de enviar de verdade).
-**No dia a dia:** cobrança enviada no dia certo, para a pessoa certa, com o anexo certo.
+![Acerto semanal com o parceiro](imagens/acerto.webp)
 
-### Financeiro
-Pagamentos e recebimentos por cliente, despesas da empresa, previsões da conta no banco e cheques recebidos — de onde vieram e para quem saíram, com repasse de vários cheques de uma vez (tudo ou nada, sem dois repasses do mesmo cheque). A leitura do cheque por foto com IA está em teste.
-**No dia a dia:** quem pagou e quem ainda deve aparece na tela.
+### Estoque de embalagens
+Entradas com o frete no custo, saídas vindas do carregamento e saldo por tamanho.
 
-### Fechamento do mês
-Calcula o seguro das cargas a partir dos conhecimentos de transporte do mês (alíquotas por estado editáveis, valores do mês ajustáveis depois de guardado) e o fechamento do vale-pedágio por caminhão.
-**No dia a dia:** o fechamento que tomava uma tarde inteira vira gerar, conferir e enviar.
+![Estoque de embalagens](imagens/estoque.webp)
 
-### Documentos fiscais (em desenvolvimento)
-Emissor próprio do conhecimento de transporte (CT-e), do manifesto (MDF-e) e do CIOT, com DACTE e DAMDFE em PDF. Já autorizados no ambiente de homologação da SEFAZ e da ANTT, com uma trava em três barreiras que impede emitir em produção por engano; uma semana de cargas foi montada e comparada documento a documento com o sistema atual. Também consulta as NF-e da empresa na SEFAZ e guarda o XML e o DANFE de cada uma.
-**Objetivo:** tirar a emissão de um sistema terceirizado e deixar tudo no mesmo lugar.
+### No celular
 
-### Cadastros
-Usuários e permissões, placas, vínculo entre motorista e caminhão (arrastando de um lado para o outro), clientes e preços, tipos de produto e o arquivo das notas fiscais. As regras de comissão de cada cliente são configuradas na tela, sem mexer no código. Campos de placa, motorista e cliente sempre escolhem do cadastro, para não nascer o mesmo cliente duas vezes.
+| Painel do motorista | Viagens do motorista | Fatura do posto | Boletos a pagar |
+|---|---|---|---|
+| <img src="imagens/motorista.webp" width="200" alt="Painel do motorista"> | <img src="imagens/motorista-viagens.webp" width="200" alt="Viagens do motorista"> | <img src="imagens/abastecimento-celular.webp" width="200" alt="Fatura do posto"> | <img src="imagens/boletos-celular.webp" width="200" alt="Boletos a pagar"> |
 
----
+Também fazem parte: romaneios por cliente, retornos ligados aos contratos de frete, salários dos motoristas, fechamento do mês por caminhão, seguro das cargas, cheques, pagamentos e recebimentos, e-mails aos clientes, revenda e um portal para o parceiro que guarda as bobinas.
 
-## Perfis e o que cada um enxerga
+## Arquivos que ele lê
 
-| Perfil | Quem é | O que enxerga |
+| Arquivo | O que sai dele | O que é conferido |
 |---|---|---|
-| **Administrador** | o dono do sistema | tudo, inclusive usuários, permissões e financeiro |
-| **Escritório** | equipe do escritório | só as áreas marcadas para ele, entre as 34 áreas do sistema |
-| **Motorista** | motoristas da frota | só o próprio painel de viagens, pelo celular |
-| **Parceiro externo** | quem fornece/guarda bobinas | só o portal das bobinas |
+| Nota fiscal (XML) | Cliente, cidade, produtos, peso, placa e motorista | Nota repetida, nota cancelada e placa fora do cadastro |
+| Fatura de posto (PDF) | Cada abastecimento, por placa | Soma da fatura, cupons, boleto e pagamento |
+| Cupom de combustível (XML) | Dia, hora, placa, produto e valor | A viagem certa e a fatura do posto |
+| Contrato de frete (PDF) | Valor, taxas, dia do frete e nota | O retorno a que pertence e o repasse no banco |
+| Conhecimento de transporte (XML) | Valor da carga, frete e estados | O seguro do mês e os cancelados |
+| Vale-pedágio (PDF e Excel) | Passagens e tarifas por caminhão | Fatura contra relatório de viagens |
+| Holerite, CNH e documento do veículo (PDF) | Folha, validade da habilitação e dados do caminhão | Holerite repetido e habilitação perto de vencer |
+| Foto de cheque (em teste) | Número, valor, datas e titular | Valor em número contra valor por extenso |
 
-As permissões são marcadas por caixinha, área por área, numa tela única de usuários. Cada pedido à API confere a permissão no servidor; esconder o botão na tela é só conforto, não é a proteção.
+Dado que não veio no arquivo vira aviso na tela, nunca campo vazio. Importar de novo não duplica.
 
----
+## Quem vê o quê, e quem mudou o quê
+
+![Acesso por pessoa](imagens/permissoes.webp)
+
+- **Administrador:** o sistema inteiro, inclusive usuários e histórico.
+- **Motorista:** só o próprio painel, pelo celular.
+- **Parceiro externo:** só o portal das bobinas.
+
+O servidor confere a permissão em cada pedido. O histórico mostra o valor de antes e o de depois, e só administradores consultam.
+
+![Histórico de ações](imagens/historico.webp)
 
 ## Arquitetura
 
 ```mermaid
 flowchart LR
     U1["Escritório\n(computador)"] --> WEB
-    U2["Motorista\n(celular, PWA)"] --> WEB
+    U2["Motorista\n(celular)"] --> WEB
     U3["Parceiro externo\n(portal)"] --> WEB
-    WEB["Telas\nReact + TypeScript\nsite estático em CDN"] -->|HTTPS + token| API
-
-    subgraph API["API — ASP.NET Core (.NET 8), em contêiner Docker"]
+    WEB["Telas\nReact + TypeScript"] -->|HTTPS + token| API
+    subgraph API["API: ASP.NET Core (.NET 10), em contêiner Docker"]
         direction TB
-        C["Controllers\n(rotas e permissões)"] --> S["Application\n(regras de negócio,\nleitores de XML, PDF e Excel)"]
-        S --> I["Infrastructure\n(Entity Framework Core)"]
-        S --> D["Core\n(entidades)"]
+        C["Controllers\nrotas e permissão por área"] --> S["Application\nregras de negócio e leitores"]
+        S --> I["Infrastructure\nEntity Framework Core"]
+        S --> D["Core\nentidades"]
+        R["Rotinas agendadas"] --> S
     end
-
-    I --> DB[("PostgreSQL\ngerenciado na nuvem")]
-    S --> MAIL["Serviço de e-mail\ntransacional"]
-    S --> IA["Leitura de imagem por IA\n(cheques, em teste)"]
+    I --> DB[("PostgreSQL")]
+    S --> MAIL["Caixa de e-mail\nlê e envia"]
+    S --> BANCO["Banco\nboletos, Pix e extrato"]
+    S --> GOV["SEFAZ e ANTT\n(homologação)"]
+    S --> IA["Leitura por IA\n(cheque, em teste)"]
 ```
-
-- **Camadas:** Core (entidades) → Application (regras e leitores de arquivo) → Infrastructure (acesso ao banco) → API (rotas e permissões).
-- **Arquivos:** leitura de XML de nota fiscal, PDF (contratos e faturas) e planilhas Excel; exportação para Excel quando alguém de fora precisa do arquivo.
-- **Login:** usuário e senha, senha guardada com hash; a entrada vale 7 dias, com sessão por aparelho registrada no banco (só o hash), botão para sair de todos os aparelhos e encerramento das outras sessões ao trocar a senha; primeiro acesso com senha provisória e troca obrigatória.
-- **Deploy:** cada envio ao ramo principal publica o site e a API sozinhos; depois de publicar, o funcionamento no ar é conferido (versão nova, banco com todas as tabelas).
-- **Celular:** o site inteiro funciona no celular e pode ser instalado como aplicativo.
-
----
 
 ## Qualidade e segurança
 
-- **Teste com o arquivo de verdade.** Em vez de dados inventados, mais de 105 conferências rodam os leitores e cálculos contra cópias dos arquivos reais (notas, faturas, planilhas, PDFs) e comparam com o resultado que a empresa já tinha. Se uma conta muda, a conferência aponta a linha. Essas cópias nunca vão para o repositório.
-- **Regras escritas antes do código.** Cada regra de negócio é registrada com quem confirmou e quando; regra só "deduzida do código" fica marcada como tal até ser confirmada.
-- **Revisão antes de publicar.** Mudanças que tocam login, permissões, banco ou dados pessoais passam por revisão de segurança e varredura de segredos antes de subir.
-- **Auditoria de segurança periódica**, com plano de correção acompanhado.
-- **Matriz de rotas por perfil:** testes automáticos conferem que cada perfil só alcança as próprias rotas e que nada abre sem login. XML com DTD é recusado e planilha exportada não executa fórmula.
-- **Permissão no servidor** em todas as rotas; o perfil de administrador é conferido no banco, nunca só pelo token.
-- **Segredos fora do código:** configuração de produção só nas variáveis do ambiente.
-- **Acessibilidade:** contraste mínimo de 4,5:1 em todos os temas, arrastar-e-soltar de arquivos com alternativa pelo teclado, sem abreviações na tela.
-- **Nada some em silêncio:** dado que não veio do arquivo aparece como aviso na tela, nunca como campo vazio; importar um arquivo de novo mescla, não duplica.
+- **Regra escrita antes do código.** O que foi só deduzido fica marcado assim até alguém confirmar.
+- **Teste com arquivo de verdade.** 107 conferências rodam contra cópias de arquivos reais, que nunca vão para o repositório.
+- **Um perfil não alcança o outro.** Testes percorrem as rotas com cada perfil e sem login.
+- **Sessão por aparelho.** O login vale 7 dias e pode ser encerrado em todos os aparelhos.
+- **Revisão de segurança em todo envio**, com varredura de segredos e dependências, e auditoria periódica.
+- **Celular.** O que o motorista digitou fica guardado no aparelho se a internet cair.
 
----
+## Em que pé está cada parte
 
-## Desafios que resolvi
+Situação em 22 de dezembro de 2026.
 
-### 1. O acerto semanal que era montado à mão
-**Problema:** o acerto com o parceiro era uma planilha refeita toda semana a partir de vários arquivos, com o saldo da semana anterior copiado à mão. Um erro de cópia passava para todas as semanas seguintes.
-**Solução:** transformei o acerto em dados lançados ao longo da semana. Um envio único reconhece sozinho cada tipo de arquivo, o saldo anterior é calculado em cadeia e uma tela de conferência mostra o que não bate antes de fechar.
-**Resultado:** o fechamento da semana virou conferência; o histórico fica guardado e o saldo nunca mais é digitado.
+| Parte | Situação |
+|---|---|
+| Operação, financeiro, estoques e fechamentos | Em uso diário |
+| Abastecimento ligado sozinho à viagem | Em teste; a anotação do motorista continua valendo |
+| Leitura de cheque por foto | Em teste, com IA; a pessoa confere antes de guardar |
+| Emissor de CT-e, CIOT e MDF-e | Só em homologação; falta a primeira emissão real |
+| CT-e de subcontratação | Ainda não feito |
 
-### 2. Três documentos que precisam contar a mesma história
-**Problema:** no combustível, a fatura do posto, o boleto e o extrato do banco vinham de fontes diferentes e eram conferidos numa planilha, à mão; uma diferença pequena só aparecia no fim do mês.
-**Solução:** o sistema lê a fatura, reconhece cada placa pelo cadastro (placa desconhecida gera pergunta, não chute), confere com o boleto e dá baixa pelo extrato do banco.
-**Resultado:** a conta fecha no centavo, e boleto pago não fica como pendente.
+<details>
+<summary>Como os números foram contados</summary>
 
-### 3. Como testar regras de negócio sem inventar dados
-**Problema:** as regras vinham de planilhas antigas cheias de exceções; teste com dado inventado passava e o resultado real saía errado.
-**Solução:** montei um conferidor com mais de 100 modos que roda o código contra cópias dos arquivos reais e compara com o gabarito (a planilha que a empresa já usava). Divergência esperada é registrada; qualquer outra para a entrega.
-**Resultado:** mudança só vai para o ar quando os arquivos reais continuam dando o mesmo resultado — e as diferenças achadas viraram correções nas planilhas antigas, não só no sistema.
+- **48 telas:** arquivos de página do site.
+- **610 rotas:** endpoints declarados nos controllers da API.
+- **161 tabelas:** entidades mapeadas nos dois contextos do banco.
+- **555 regras e 394 confirmadas:** entradas numeradas na documentação interna e as que têm situação "confirmado".
+- **741 testes:** casos executados pela suíte da API, além dos 26 arquivos de teste do site.
+- **107 conferências:** modos do conferidor que roda contra arquivos reais.
+- **34 áreas:** catálogo de permissões do servidor.
+- **948 envios:** commits no ramo principal, de 29/06/2026 a 22/12/2026.
 
----
+</details>
 
 ## Sobre o código
 
-O código é **privado por conter regras de um cliente real**. Mostro trechos e a arquitetura em entrevista.
+O código é privado, porque contém regras de um cliente real. Mostro trechos e a arquitetura em entrevista.
 
 Contato: [LinkedIn](https://www.linkedin.com/in/neemiasjls/)
