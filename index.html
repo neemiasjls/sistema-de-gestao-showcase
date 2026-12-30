@@ -54,9 +54,6 @@ section{padding:84px 0 0;scroll-margin-top:40px}
 h2{font:700 clamp(30px,3.4vw,42px)/1.08 var(--d);letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
 h3{font:600 23px/1.2 var(--d);margin:0 0 6px}
 .lead{color:var(--suave);font-size:18px;max-width:66ch;margin:0 0 30px}
-.sit{display:inline-block;font-weight:600;font-size:14px;line-height:1.3;padding:4px 10px;border-radius:6px;background:var(--ok-chip);color:var(--ok);white-space:nowrap}
-.sit.hom{background:var(--ambar-chip);color:var(--ambar-tinta)}
-.sit.fut{background:var(--faixa);color:var(--suave)}
 
 
 .tab{width:100%;border-collapse:collapse;background:var(--cartao);border:1px solid var(--linha);border-radius:12px;overflow:hidden;border-spacing:0}
@@ -120,7 +117,7 @@ details ul{color:var(--suave);font-size:16px;padding-left:20px;max-width:80ch}
 <body>
 <header class="topo"><div class="wrap">
   <a class="logo" href="#inicio"><i aria-hidden="true"></i>Sistema de Gestão</a>
-  <nav aria-label="Seções"><a href="#mapa">Processo</a><a href="#partes">Partes</a><a href="#dados">Dados</a><a href="#emissor">Emissor</a><a href="#arquitetura">Estrutura</a><a href="#desafios">Problemas</a><a href="#qualidade">Qualidade</a><a href="#situacao">Situação</a></nav>
+  <nav aria-label="Seções"><a href="#mapa">Processo</a><a href="#partes">Partes</a><a href="#dados">Dados</a><a href="#emissor">Emissor</a><a href="#arquitetura">Estrutura</a><a href="#desafios">Problemas</a><a href="#qualidade">Qualidade</a></nav>
   <button class="tema" id="tema" type="button">Claro ou escuro</button>
 </div></header>
 
@@ -171,7 +168,7 @@ details ul{color:var(--suave);font-size:16px;padding-left:20px;max-width:80ch}
 </div></section>
 
 <div class="emissor" id="emissor"><div class="wrap">
-  <div class="cab"><h2>Um fluxo passo a passo: o documento fiscal</h2><span class="sit hom">Só em homologação</span></div>
+  <div class="cab"><h2>Um fluxo passo a passo: o documento fiscal</h2></div>
   <p class="lead">CT-e, CIOT e MDF-e de uma carga num passo só. Já autoriza nos ambientes de teste da SEFAZ e da ANTT. Ainda não emitiu nenhum documento com valor fiscal: a primeira emissão real depende da liberação da empresa.</p>
   <div class="painel"><div class="rola" tabindex="0" role="region" aria-label="Emissão de um documento fiscal, passo a passo"><svg class="diag" viewBox="0 0 1040 310" role="img" aria-labelledby="fx-t fx-d"><title id="fx-t">Emissão de um documento fiscal, passo a passo</title><desc id="fx-d">A carga é conferida. Se falta algo, o sistema mostra e para. Se está completa, reserva o número e guarda o XML assinado, envia à SEFAZ e recebe a autorização. Sem resposta, consulta antes de reenviar. Autorizado, averba o seguro e só então emite CIOT e MDF-e.</desc><defs><marker id="fx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><path class="ln" marker-end="url(#fx)" d="M188 50.0C204.5 50.0 204.5 50.0 221 50.0"/><path class="ln" marker-end="url(#fx)" d="M397 50.0C413.5 50.0 413.5 50.0 430 50.0"/><path class="ln" marker-end="url(#fx)" d="M606 50.0C622.5 50.0 622.5 50.0 639 50.0"/><path class="ln" marker-end="url(#fx)" d="M815 50.0C831.5 50.0 831.5 50.0 848 50.0"/><path class="ln tr" marker-end="url(#fx)" d="M311.0 80L311.0 120"/><path class="ln tr" marker-end="url(#fx)" d="M729.0 80L729.0 120"/><path class="ln tr" marker-end="url(#fx)" d="M815 154.0C831.5 154.0 831.5 50.0 848 50.0"/><path class="ln" marker-end="url(#fx)" d="M938.0 80L938.0 120"/><path class="ln" marker-end="url(#fx)" d="M938.0 184L938.0 224"/><path class="ln" marker-end="url(#fx)" d="M852 258.0C835.5 258.0 835.5 258.0 819 258.0"/><g class="bx c0"><rect x="16" y="20" width="172" height="60" rx="10"/><text x="102.0" y="47.0" text-anchor="middle">Carga pronta</text><text class="s" x="102.0" y="65.0" text-anchor="middle">notas, frete, placa</text></g><g class="bx c1"><rect x="225" y="20" width="172" height="60" rx="10"/><text x="311.0" y="47.0" text-anchor="middle">Confere tudo</text><text class="s" x="311.0" y="65.0" text-anchor="middle">antes de gastar número</text></g><g class="bx c2"><rect x="434" y="20" width="172" height="60" rx="10"/><text x="520.0" y="47.0" text-anchor="middle">Reserva e guarda</text><text class="s" x="520.0" y="65.0" text-anchor="middle">número e XML assinado</text></g><g class="bx c2"><rect x="643" y="20" width="172" height="60" rx="10"/><text x="729.0" y="47.0" text-anchor="middle">Envia à SEFAZ</text><text class="s" x="729.0" y="65.0" text-anchor="middle">um por vez</text></g><g class="bx c3"><rect x="852" y="20" width="172" height="60" rx="10"/><text x="938.0" y="47.0" text-anchor="middle">Autorizado</text><text class="s" x="938.0" y="65.0" text-anchor="middle">PDF e XML na tela</text></g><g class="bx c0"><rect x="225" y="124" width="172" height="60" rx="10"/><text x="311.0" y="151.0" text-anchor="middle">Falta algo</text><text class="s" x="311.0" y="169.0" text-anchor="middle">mostra o que é e para</text></g><g class="bx c0"><rect x="643" y="124" width="172" height="60" rx="10"/><text x="729.0" y="151.0" text-anchor="middle">Sem resposta</text><text class="s" x="729.0" y="169.0" text-anchor="middle">consulta, não reenvia</text></g><g class="bx c3"><rect x="852" y="124" width="172" height="60" rx="10"/><text x="938.0" y="151.0" text-anchor="middle">Averba o seguro</text><text class="s" x="938.0" y="169.0" text-anchor="middle">de todos os CT-e</text></g><g class="bx c3"><rect x="852" y="228" width="172" height="60" rx="10"/><text x="938.0" y="255.0" text-anchor="middle">CIOT e MDF-e</text><text class="s" x="938.0" y="273.0" text-anchor="middle">só com o seguro feito</text></g><g class="bx c1"><rect x="643" y="228" width="172" height="60" rx="10"/><text x="729.0" y="255.0" text-anchor="middle">Encerra a viagem</text><text class="s" x="729.0" y="273.0" text-anchor="middle">na hora marcada</text></g></svg></div><p class="dica">Arraste para o lado para ver o desenho inteiro.</p></div><div class="linhas" style="margin-top:32px"><div><h3>Nota com CT-e não entra em outra carga</h3><p>Evita cobrar o mesmo frete duas vezes.</p></div><div><h3>Manifesto aberto da mesma placa para tudo</h3><p>A SEFAZ recusaria; o sistema avisa antes de gastar um número.</p></div><div><h3>Uma transmissão por vez</h3><p>Por carga e por placa, mesmo com duas pessoas clicando juntas.</p></div><div><h3>Carga emitida não é editada</h3><p>Para mudar, cancela-se o documento antes.</p></div></div>
 </div></div>
@@ -200,20 +197,7 @@ details ul{color:var(--suave);font-size:16px;padding-left:20px;max-width:80ch}
   <div class="linhas"><div><p>Levantei as regras com quem usa o sistema e escrevi cada uma antes de virar código.</p></div><div><p>Modelei o banco, a API e as telas, para computador e celular.</p></div><div><p>Integrei e-mail, banco, SEFAZ e ANTT.</p></div><div><p>Cuido da publicação, da segurança, da cópia do banco e do suporte no dia a dia.</p></div></div>
 </div></section>
 
-<section id="situacao"><div class="wrap">
-  <h2>Em que pé está cada parte</h2>
-  <p class="lead">Situação em 30 de dezembro de 2026.</p>
-  <table class="tab">
-    <thead><tr><th>Parte</th><th>Situação</th><th>Detalhe</th></tr></thead>
-    <tbody>
-      <tr><td>Operação, financeiro, estoques e fechamentos</td><td><span class="sit">Em uso diário</span></td><td>Tudo o que está descrito aqui, menos as linhas abaixo.</td></tr>
-      <tr><td>Abastecimento ligado sozinho à viagem</td><td><span class="sit hom">Em teste</span></td><td>O escritório compara com o que o motorista anotou. A anotação do motorista continua valendo.</td></tr>
-      <tr><td>Painel de pedidos e preço por cliente</td><td><span class="sit hom">Em teste</span></td><td>No ar, com pedidos de teste antes de virar rotina.</td></tr>
-      <tr><td>Leitura de cheque por foto</td><td><span class="sit hom">Em teste</span></td><td>Usa IA para ler a imagem. A pessoa confere antes de guardar.</td></tr>
-      <tr><td>Emissor de CT-e, CIOT e MDF-e</td><td><span class="sit hom">Só em homologação</span></td><td>Autorizado nos ambientes de teste. Falta a primeira emissão real.</td></tr>
-      <tr><td>CT-e de subcontratação</td><td><span class="sit fut">Ainda não feito</span></td><td>Vem depois da emissão do dia a dia.</td></tr>
-    </tbody>
-  </table>
+<section><div class="wrap">
   <details><summary>Como os números foram contados</summary>
     <ul>
       <li><b>54 telas:</b> arquivos de página do site.</li>

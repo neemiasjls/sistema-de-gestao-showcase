@@ -98,7 +98,7 @@ flowchart LR
     V --> AC["Acerto da viagem"] --> FM["Fechamento do mês"]
 ```
 
-## Um fluxo passo a passo: o documento fiscal (só em homologação)
+## Um fluxo passo a passo: o documento fiscal
 
 CT-e, CIOT e MDF-e de uma carga num passo só. Já autoriza nos ambientes de teste da SEFAZ e da ANTT. **Ainda não emitiu nenhum documento com valor fiscal.**
 
@@ -185,19 +185,6 @@ flowchart LR
 - Modelei o banco, a API e as telas, para computador e celular.
 - Integrei e-mail, banco, SEFAZ e ANTT.
 - Cuido da publicação, da segurança, da cópia do banco e do suporte no dia a dia.
-
-## Em que pé está cada parte
-
-Situação em 30 de dezembro de 2026.
-
-| Parte | Situação |
-|---|---|
-| Operação, financeiro, estoques e fechamentos | Em uso diário |
-| Abastecimento ligado sozinho à viagem | Em teste; a anotação do motorista continua valendo |
-| Painel de pedidos e preço por cliente | Em teste; no ar, com pedidos de teste antes de virar rotina |
-| Leitura de cheque por foto | Em teste, com IA; a pessoa confere antes de guardar |
-| Emissor de CT-e, CIOT e MDF-e | Só em homologação; falta a primeira emissão real |
-| CT-e de subcontratação | Ainda não feito |
 
 <details>
 <summary>Como os números foram contados</summary>
